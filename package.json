@@ -1,48 +1,65 @@
 {
-  "name": "@cad0p/pi-member-frame",
-  "version": "0.2.0",
+  "name": "@cad0p/pi-folder-trust",
+  "version": "0.1.0",
   "type": "module",
-  "description": "Frame each member's message with its authenticated sender and name the shared space's members, in pi-durable and Pi Roam.",
+  "description": "Whether a folder may bring its own settings to an agent: pi's own rule, for the pi CLI, Pi Roam and bb.",
   "engines": {
     "node": ">=22.19.0"
   },
   "files": [
-    "durable",
-    "shared",
-    "pc.json",
-    "plugin.json",
-    "plugin.ts",
-    "worker.ts",
+    "dist",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
-  "peerDependencies": {
-    "@earendil-works/p4": "^1.10.0"
-  },
-  "devDependencies": {
-    "@earendil-works/p4": "1.10.0"
+  "exports": {
+    "./shared": {
+      "types": "./dist/shared/index.d.ts",
+      "import": "./dist/shared/index.js"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
+    },
+    "./durable": {
+      "types": "./dist/durable.d.ts",
+      "import": "./dist/durable.js"
+    },
+    "./local": {
+      "types": "./dist/local.d.ts",
+      "import": "./dist/local.js"
+    }
   },
   "keywords": [
-    "pi-package",
     "pi",
-    "pi-durable",
-    "member",
-    "frame",
-    "shared-space",
-    "prompt"
+    "trust",
+    "agent"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cad0p/pi-member-frame.git"
+    "url": "git+https://github.com/cad0p/pi-folder-trust.git"
   },
   "bugs": {
-    "url": "https://github.com/cad0p/pi-member-frame/issues"
+    "url": "https://github.com/cad0p/pi-folder-trust/issues"
   },
-  "homepage": "https://github.com/cad0p/pi-member-frame#readme",
+  "homepage": "https://github.com/cad0p/pi-folder-trust#readme",
   "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "pack:pc": "bash scripts/pack-pc.sh"
+    "build": "tsc",
+    "test": "tsc && node --test test/*.test.mjs",
+    "prepack": "tsc"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.11.0"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "@types/node": "^22.19.0",
+    "typescript": "^5.8"
   },
   "license": "MIT",
   "author": "Pier Carlo Cadoppi (https://github.com/cad0p)"

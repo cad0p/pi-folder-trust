@@ -1,7 +1,21 @@
 {
-  "extends": "@earendil-works/p4/tsconfig.plugin.json",
   "compilerOptions": {
-    "allowJs": true
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true,
+    "declaration": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ]
   },
-  "include": ["*.ts", "durable/*.js", "shared/*.js", "test/**/*"]
+  "include": [
+    "src"
+  ]
 }
